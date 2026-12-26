@@ -130,6 +130,28 @@ const lista=(i,n)=>{const b=L.proximos(i,new Date(),n),f=[...new Set([i].flat().
  return(b.length?`${b[0].manana?'<p>No quedan más salidas en estos horarios. Las primeras de ${otroDia()}:</p>':''}<ul class="f">${b.map(bus).join('')}</ul>`:'<p class="s">Sin salidas publicadas aquí para hoy ni mañana.</p>')+(f.length?`<p class="s">Puede haber más buses: está por confirmar el horario de hoy de ${f.length>1?'las líneas':'la línea'} ${e(f.join(', '))}.</p>`:'')};
 const fila=(i,x)=>`<li><a href="#p-${L.slug(i)}"><span class="d"><b>${e(P(i).nombre)}</b><small>${x?x+' · ':''}${(n=>(n.length>1?'Líneas ':'Línea ')+e(n.join(', ')))([...new Set(lineasDe(i).map(l=>l.corto))])}</small></span></a></li>`;
 const hoy=()=>{const s=L.servicio(new Date());return`Horario de ${s.min>=1440?'esta noche':'hoy'}: ${DIAS[s.tipo].toLowerCase()}${s.fiesta?` (${s.fiesta})`:''}`};
+// Ubicaciones que guarda cada persona con «Estoy en esta parada». Solo rellenan paradas sin posición conocida.
+let mias=lee('mias',{});
+const poner=()=>{for(const[i,u]of Object.entries(mias))if(D.paradas[i]&&(P(i).lat==null||P(i).mia))Object.assign(P(i),{lat:u.lat,lon:u.lon,mia:true});else delete mias[i]};poner();
+const textoMias=()=>'Ubicaciones de paradas de Bus Jaén:\n'+Object.entries(mias).map(([i,u])=>`${P(i).nombre} [${i}]: ${u.lat.toFixed(6)}, ${u.lon.toFixed(6)} (±${u.acc} m, ${u.fecha}${u.hacia?', hacia '+u.hacia:''})`).join('\n');
+const cajaMias=()=>{const n=Object.keys(mias).length;return D.web&&n?`<div class="av"><b>Has situado ${n===1?'1 parada':n+' paradas'}</b><p>${n===1?'Está guardada':'Están guardadas'} solo en este móvil. ${n===1?'Envíala':'Envíalas'} a quien te pasó la app para que ${n===1?'la':'las'} tenga todo el mundo.</p><p><button class="b k" id="enviar">Enviar ubicaciones</button></p><p id="enviado" role="status"></p></div>`:''};
+const activaMias=()=>{if($('enviar'))$('enviar').onclick=async()=>{const t=textoMias();try{if(navigator.share){await navigator.share({text:t});return}}catch(x){if(x.name==='AbortError')return}
+ try{await navigator.clipboard.writeText(t);$('enviado').textContent='Copiado. Pégalo en un mensaje.'}catch{$('enviado').innerHTML=`Copia este texto:<br><span style="user-select:all;white-space:pre-wrap;overflow-wrap:anywhere">${e(t)}</span>`}}};
+// Toma lecturas durante unos segundos y se queda con la más precisa
+function medir(){return new Promise((ok,mal)=>{if(!navigator.geolocation)return mal('no');let m=null,w;const fin=()=>{navigator.geolocation.clearWatch(w);clearTimeout(t);m?ok(m):mal('no')};const t=setTimeout(fin,12000);
+ w=navigator.geolocation.watchPosition(p=>{if(!m||p.coords.accuracy<m.accuracy)m=p.coords;if(m.accuracy<=12)fin()},x=>{if(x.code===1){m=null;fin()}},{enableHighAccuracy:true,maximumAge:0,timeout:11000})})}
+const siguientes=i=>[...new Set(D.lineas.flatMap(l=>l.sentidos.flatMap(s=>s.paradas.flatMap((x,k)=>x===i&&s.paradas[k+1]?[P(s.paradas[k+1]).nombre]:[]))))].sort();
+let midiendo=false,avisoSitio='';
+const cajaSitio=i=>!D.web?'':P(i).mia?`<div class="av"><b>Has situado esta parada</b><p>Precisión: unos ${mias[i].acc} m. Ya sale en «cerca de mí» en este móvil.</p>${siguientes(i).length>1?`<label for="hacia">Desde aquí, el bus va hacia (opcional)</label><select id="hacia"><option value="">No lo sé</option>${siguientes(i).map(x=>`<option ${x===mias[i].hacia?'selected':''}>${e(x)}</option>`).join('')}</select>`:''}<p><button class="b" id="borrasitio" style="border:2px solid var(--line)">Borrar ubicación</button></p></div>${cajaMias()}`:P(i).lat==null?`<div class="av"><b>¿Estás aquí ahora?</b> Aún no sabemos la posición de esta parada. Ayúdanos a situarla.<p><button class="b k" id="sitio" ${midiendo?'disabled':''}>${midiendo?'Buscando tu ubicación…':'Estoy en esta parada'}</button></p><p id="avsitio" role="status">${e(avisoSitio)}</p></div>`:'';
+function activaSitio(i){activaMias();if($('hacia'))$('hacia').onchange=x=>{mias[i].hacia=x.target.value;guarda('mias',mias)};
+ if($('borrasitio'))$('borrasitio').onclick=()=>{delete mias[i];Object.assign(P(i),{lat:null,lon:null,mia:false});guarda('mias',mias);pinta()};
+ if($('sitio'))$('sitio').onclick=async()=>{midiendo=true;avisoSitio='';pinta();
+  try{const c=await medir(),lejos=Math.hypot((c.latitude-37.78)*111,(c.longitude+3.79)*88)>20;
+   if(lejos)avisoSitio='Parece que no estás en Jaén, así que no se ha guardado.';
+   else if(c.accuracy>30)avisoSitio=`Tu móvil solo sabe dónde estás con un margen de ${Math.round(c.accuracy)} m. Sal a cielo abierto y vuelve a probar.`;
+   else{const h=new Date();mias[i]={lat:c.latitude,lon:c.longitude,acc:Math.max(1,Math.round(c.accuracy)),fecha:L.servicio(h).fecha};poner();guarda('mias',mias)}
+  }catch{avisoSitio='No se ha podido usar tu ubicación. Revisa que esté activada y que el navegador tenga permiso.'}
+  midiendo=false;pinta()}}
 const conGeo=D.web&&Object.values(D.paradas).some(p=>p.lat!=null);
 function resultados(){const q=plano(busca).split(/\s+/).filter(Boolean);
  const r=q.length?Object.keys(D.paradas).filter(i=>{const t=plano(P(i).nombre+' '+i);return lineasDe(i).length&&q.every(w=>t.includes(w))}):[];
@@ -140,21 +162,21 @@ function inicio(){let c='',enParada=[];
   if(k[0]&&k[0].m<=Math.max(75,Math.min(pos.acc||0,100))){enParada=k[0].ids;c+=`<p class="s">Estás junto a la parada</p><h1>${nomb(enParada)}</h1><p class="s">${hoy()}</p>${lista(enParada,8)}<h2>Otras paradas cerca</h2><ul class="f">${k.slice(1).flatMap(x=>x.ids.map(i=>fila(i,'a '+dist(x.m)))).join('')}</ul>`}
   else if(k[0]&&k[0].m<5000)c+=`<h1>Paradas cerca de ti</h1><p class="s">${hoy()}</p>`+k.slice(0,4).map(x=>`<h2>${x.ids.map(i=>`<a href="#p-${L.slug(i)}">${e(P(i).nombre)}</a>`).join(' / ')} <span class="s">a ${dist(x.m)}</span></h2>${lista(x.ids,3)}`).join('');
   else c+='<h1>Estás lejos de Jaén</h1><p>Busca una parada por su nombre.</p>';
-  if(k[0]&&k[0].m<5000)c+=`<p class="av">Puede haber otra parada más cerca: solo conocemos la posición de ${Object.values(D.paradas).filter(p=>p.lat!=null).length} de ${Object.keys(D.paradas).length}. Si la tuya no sale, búscala por su nombre.</p>`}
+  if(k[0]&&k[0].m<5000)c+=`<p class="av">Puede haber otra parada más cerca: solo conocemos la posición de ${Object.values(D.paradas).filter(p=>p.lat!=null).length} de ${Object.keys(D.paradas).length}. Si la tuya no sale, búscala por su nombre y pulsa «Estoy en esta parada».</p>`}
  else c+='<h1>¿Dónde coges el bus?</h1>';
- const bot=conGeo&&!pos&&geo!=='no'?`<p><button class="b k" id="ubi">${geo==='espera'?'Buscando tu ubicación…':'Ver las paradas cerca de mí'}</button></p><p class="s">Tu ubicación se usa solo en tu móvil. No se envía a nadie.</p>`:'';
+ const bot=conGeo&&!pos&&geo!=='no'?`<p><button class="b k" id="ubi">${geo==='espera'?'Buscando tu ubicación…':'Ver las paradas cerca de mí'}</button></p><p class="s">Tu ubicación se usa solo en tu móvil y no se envía a nadie. Si sitúas una parada, tú decides si la compartes.</p>`:'';
  const no=geo==='no'?'<p class="av">No se ha podido usar tu ubicación aquí. Busca tu parada y guárdala: la próxima vez saldrá al abrir la app.</p>':'';
  const f=favs.filter(i=>!enParada.includes(i)).map(i=>`<h2><a href="#p-${L.slug(i)}">${e(P(i).nombre)}</a></h2>${lista(i,4)}`).join('');
  const bu=`<label for="busca">Buscar parada</label><input type="search" id="busca" autocomplete="off" placeholder="Calle, plaza o edificio" value="${e(busca)}"><div id="res"></div>`;
- $('m').innerHTML=c+bot+no+bu+(f?`<h2 style="margin-top:34px">Tus paradas</h2><p class="s">${hoy()}</p>`+f:'')+(!pos&&!f?`<h2>O elige una línea</h2>${lineasUl()}`:'');
+ $('m').innerHTML=c+bot+no+bu+(f?`<h2 style="margin-top:34px">Tus paradas</h2><p class="s">${hoy()}</p>`+f:'')+cajaMias()+(!pos&&!f?`<h2>O elige una línea</h2>${lineasUl()}`:'');activaMias();
  resultados();$('busca').oninput=x=>{busca=x.target.value;resultados()};if($('ubi'))$('ubi').onclick=ubica}
 const lineasUl=()=>`<ul class="f">${D.lineas.map(l=>`<li><a href="#l-${L.slug(l.id)}">${chapa(l)}<span>${e(l.nombre)}</span></a></li>`).join('')}</ul>`;
 function ubica(){if(!navigator.geolocation){geo='no';return pinta()}geo='espera';pinta();
  let ok=0;const fin=setTimeout(()=>{if(!ok){geo='no';pinta()}},12000);
  navigator.geolocation.getCurrentPosition(p=>{ok=1;clearTimeout(fin);geo='si';guarda('geo',1);pos={lat:p.coords.latitude,lon:p.coords.longitude,acc:p.coords.accuracy};pinta()},()=>{ok=1;clearTimeout(fin);geo='no';guarda('geo',0);pinta()},{enableHighAccuracy:true,timeout:10000,maximumAge:30000})}
 function parada(i){const es=favs.includes(i);
- $('m').innerHTML=`<h1>${e(P(i).nombre)}</h1><p class="s">${hoy()}</p><p><button class="b" id="fav" aria-pressed="${es}">${es?'Quitar de tus paradas':'Guardar en tus paradas'}</button></p><h2>Próximos buses</h2>${lista(i,12)}<h2>Líneas que paran aquí</h2><ul class="f">${lineasDe(i).map(l=>`<li><a href="#l-${L.slug(l.id)}">${chapa(l)}<span>${e(l.nombre)}</span></a></li>`).join('')}</ul>`;
- $('fav').onclick=()=>{favs=es?favs.filter(x=>x!==i):[...favs,i];guarda('favs',favs);pinta()}}
+ $('m').innerHTML=`<h1>${e(P(i).nombre)}</h1><p class="s">${hoy()}</p><p><button class="b" id="fav" aria-pressed="${es}">${es?'Quitar de tus paradas':'Guardar en tus paradas'}</button></p>${cajaSitio(i)}<h2>Próximos buses</h2>${lista(i,12)}<h2>Líneas que paran aquí</h2><ul class="f">${lineasDe(i).map(l=>`<li><a href="#l-${L.slug(l.id)}">${chapa(l)}<span>${e(l.nombre)}</span></a></li>`).join('')}</ul>`;
+ activaSitio(i);$('fav').onclick=()=>{favs=es?favs.filter(x=>x!==i):[...favs,i];guarda('favs',favs);pinta()}}
 function linea(l){const sv=L.servicio(new Date()),todos=l.sentidos.flatMap(s=>s.horarios.map(h=>h.dias)),dias=ORDEN.filter(d=>todos.includes(d)||(['laborable','sabado','festivo'].includes(d)&&!todos.includes('jueves'))).filter(d=>!(d==='laborable'&&todos.includes('viernes')&&!todos.includes(d)));
  const hoyL=hoyDe(l),deHoy=dias.find(d=>hoyL.includes(d)&&todos.includes(d))||dias.find(d=>hoyL.includes(d))||dias[0];
  const u=ui.id===l.id?ui:(ui={id:l.id,s:0,dia:deHoy,col:0}),ss=l.sentidos.filter(s=>s.horarios.some(h=>h.dias===u.dia));if(u.s>=ss.length)u.s=0;
@@ -184,10 +206,11 @@ function pinta(){const h=location.hash.slice(1),l=h.startsWith('l-')&&D.lineas.f
  const enL=l||h==='lineas';$(enL?'n2':'n1').setAttribute('aria-current','page');$(enL?'n1':'n2').removeAttribute('aria-current');
  if(l)linea(l);else if(p)parada(p);else if(h==='lineas')$('m').innerHTML=`<h1>Líneas</h1>${lineasUl()}`;else inicio();
  if(antes!==null&&antes!==h)scrollTo(0,0);antes=h}
+addEventListener('hashchange',()=>{avisoSitio=''},true);
 const f=D.consultado.split('-').reverse().join('/');
 $('pie').innerHTML=`${/^https:/.test(D.contacto||'')?`<p style="margin-bottom:16px"><b>¿Algo no cuadra?</b><br>Si un horario o una parada está mal, <a href="${e(D.contacto)}">avísanos aquí</a>. Di la línea, la parada y la hora.</p>`:''}<p><b>Datos consultados el ${e(f)}</b> en <a href="${e(D.fuente)}">${e(D.fuente.replace(/^https?:\/\/(www\.)?|\/$/g,''))}</a>.</p><p>Son horarios programados, no la posición real de los buses. Esta app no es oficial ni tiene relación con la empresa del servicio.</p>${D.atribucion?`<p>Posición de las paradas: <a href="${e(D.atribucion.url)}">${e(D.atribucion.texto)}</a>, licencia ${e(D.atribucion.licencia)}.</p>`:''}<p>Los horarios son orientativos: salen de los PDF oficiales y de sus copias en jaen24h.com, y puede haber errores de lectura. Confirma en la web oficial los viajes importantes.</p><details><summary>Qué falta</summary><p>Por confirmar:</p><ul>${D.lineas.flatMap(l=>l.estado.map(x=>`<li style="margin:8px 0"><b>${e(l.corto)}, ${e(l.nombre)}</b> (${e(x.dias.map(d=>DIAS[d].toLowerCase()).join(', '))}): ${e(x.texto)}</li>`)).join('')}</ul><p>Jabalcuz solo tiene publicado el horario de verano.</p><p>Solo aparecen las paradas con hora publicada. No se tienen en cuenta las fiestas locales de 2027.</p></details>`;
 addEventListener('hashchange',pinta);pinta();if(lee('geo',0)&&conGeo)ubica();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(geo==='si'&&!busca)ubica();else if(!busca)pinta()}});
-setInterval(()=>{const a=document.activeElement;if(!document.hidden&&a?.id!=='busca'&&a?.id!=='col'&&!document.querySelector('#m details[open]'))pinta()},30000);
+setInterval(()=>{const a=document.activeElement;if(!document.hidden&&a?.id!=='busca'&&a?.id!=='col'&&a?.id!=='hacia'&&!document.querySelector('#m details[open]'))pinta()},30000);
 }
 </script></body></html>
