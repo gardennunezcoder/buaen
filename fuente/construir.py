@@ -21,6 +21,7 @@ for l in d['lineas']:
             if len(f)>1: h['hasta']=f[1]
         s['horarios'].sort(key=lambda h:bool(h.get('periodo')))
 d['renombradas']=aj['renombradas']
+d['web']='--web' in sys.argv # la página de Claude no permite usar la ubicación
 d['contacto']=aj.get('contacto')
 j=json.dumps(d,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
 t=(aqui/'plantilla.html').read_text(encoding='utf-8')

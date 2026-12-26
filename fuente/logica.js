@@ -28,11 +28,13 @@ function pasos(id,f){const r=[];
      let a=-1,b=-1;pos.forEach((q,k)=>{if(q<0||!h.columnas[k].horas[v])return;if(q<i)a=k;if(q>i&&b<0)b=k});
      if(a>=0)r.push({...base,exacta:false,t:min(h.columnas[a].horas[v]),hasta:b>=0?min(h.columnas[b].horas[v]):null,ref:h.columnas[a].parada,sig:b>=0?h.columnas[b].parada:null})}})}}}
  return r}
+// Admite varias paradas a la vez, para las que comparten punto en el mapa
+const pasosDe=(ids,f)=>{const v=new Set;return[ids].flat().flatMap(i=>pasos(i,f)).filter(x=>{const k=x.linea.id+'|'+x.t+'|'+x.sig;return!v.has(k)&&v.add(k)})};
 function proximos(id,now,n){const s=servicio(now);
  const orden=(a,b)=>a.t-b.t;
- let r=pasos(id,s.fecha).filter(x=>(x.hasta??x.t)>=s.min).sort(orden).map(x=>({...x,falta:x.t-s.min}));
- if(!r.length)r=pasos(id,suma(s.fecha,1)).sort(orden).slice(0,3).map(x=>({...x,falta:x.t+1440-s.min,manana:true}));
+ let r=pasosDe(id,s.fecha).filter(x=>(x.hasta??x.t)>=s.min).sort(orden).map(x=>({...x,falta:x.t-s.min}));
+ if(!r.length)r=pasosDe(id,suma(s.fecha,1)).sort(orden).slice(0,3).map(x=>({...x,falta:x.t+1440-s.min,manana:true}));
  return r.slice(0,n)}
-function cercanas(p,n){const R=6371e3,g=Math.PI/180;return Object.entries(D.paradas).filter(([,q])=>q.lat!=null&&q.lon!=null).map(([id,q])=>{const x=(q.lon-p.lon)*g*Math.cos(p.lat*g),y=(q.lat-p.lat)*g;return{id,m:Math.hypot(x,y)*R}}).sort((a,b)=>a.m-b.m).slice(0,n)}
+function cercanas(p,n){const R=6371e3,g=Math.PI/180,j={};for(const[id,q]of Object.entries(D.paradas))if(q.lat!=null&&q.lon!=null)(j[q.lat+','+q.lon]??={ids:[],q}).ids.push(id);return Object.values(j).map(({ids,q})=>{const x=(q.lon-p.lon)*g*Math.cos(p.lat*g),y=(q.lat-p.lat)*g;return{ids,m:Math.hypot(x,y)*R}}).sort((a,b)=>a.m-b.m).slice(0,n)}
 return{diasLinea,vigente,diasDe,min,hhmm,slug,servicio,tipoDe,pasos,proximos,cercanas,posiciones}}
 if(typeof module!=='undefined')module.exports=crearLogica;

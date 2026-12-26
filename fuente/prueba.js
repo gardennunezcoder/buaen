@@ -22,4 +22,8 @@ eq(at(PL,'2026-12-28T19:30:00','19').slice(0,8),['19:40','20:00','20:20','20:40'
 eq(at(PL,'2026-12-28T02:00:00','1')[0],'7:00m');
 for(const l of Object.values(D.renombradas))a(D.paradas[l],l);
 for(const p in D.paradas)for(const d of ['2026-12-26','2026-12-28','2027-01-01'])L.proximos(p,new Date(d+'T08:00:00+01:00'),5);
+const cj=L.cercanas({lat:37.7693324,lon:-3.7883047},2);eq(cj[0].ids.sort(),['caja-rural','paseo-de-la-estacion-caja-rural']);a(cj[0].m<1);a(cj[1].m>50);
+const T=new Date('2026-12-28T08:00:00+01:00'),jl=L.proximos(cj[0].ids,T,999);
+for(const i of cj[0].ids)for(const x of L.proximos(i,T,999))a(jl.some(y=>y.linea.id===x.linea.id&&y.t===x.t));
+eq(L.cercanas({lat:37.7706063,lon:-3.787342},1)[0].ids,[PL]);
 console.log('ok')

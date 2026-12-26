@@ -1,6 +1,12 @@
 {
  "fuente": "https://www.transporteurbanodejaen.es/horarios",
  "consultado": "2026-12-26",
+ "atribucion": {
+  "texto": "© colaboradores de OpenStreetMap",
+  "url": "https://www.openstreetmap.org/copyright",
+  "licencia": "ODbL 1.0",
+  "aplica_a": "coordenadas de las paradas"
+ },
  "avisos": [
   "Segunda versión (26/12/2026). Horarios cotejados a la vista con las copias en imagen de los PDF oficiales que publica jaen24h.com, salvo L7 Puente Tablas, L19 y Jabalcuz, que siguen el texto del PDF oficial.",
   "Las columnas son las paradas de control de los PDF, no todas las paradas de la línea.",
@@ -14,38 +20,44 @@
   "L11INF sábado: hora incoherente en el PDF, \"14:28\" en la columna 10 del viaje que empieza a las 20:30. Se deja vacía.",
   "L16 laborable: hora incoherente en el PDF, \"09:55\" en la columna 8 del viaje que empieza a las 09:35. Se deja vacía.",
   "L16 laborable: hora incoherente en el PDF, \"15:45\" en la columna 8 del viaje que empieza a las 15:25. Se deja vacía.",
-  "Sin coordenadas: lat y lon están en null en todas las paradas."
+  "Coordenadas de OpenStreetMap (26/12/2026), solo en las paradas identificadas con seguridad: 40 de 112. En las demás lat y lon están en null. Cada id tiene un único punto, aunque cubra los dos lados de la calle."
  ],
  "paradas": {
   "plaza-de-la-libertad": {
    "nombre": "Plaza de la Libertad",
-   "lat": null,
-   "lon": null
+   "lat": 37.7706063,
+   "lon": -3.787342,
+   "osm": "node/9038482753"
   },
   "av-andalucia-10": {
    "nombre": "Av. Andalucía, 10",
-   "lat": null,
-   "lon": null
+   "lat": 37.7773326,
+   "lon": -3.7926899,
+   "osm": "node/1266720091"
   },
   "av-andalucia-78": {
    "nombre": "Av. Andalucía, 78",
-   "lat": null,
-   "lon": null
+   "lat": 37.7784806,
+   "lon": -3.8055611,
+   "osm": "node/9160199344"
   },
   "c-nogal-62": {
    "nombre": "C/ Nogal, 62",
-   "lat": null,
-   "lon": null
+   "lat": 37.7817856,
+   "lon": -3.814877,
+   "osm": "node/9160199342"
   },
   "av-barcelona-57": {
    "nombre": "Av. Barcelona, 57",
-   "lat": null,
-   "lon": null
+   "lat": 37.7805549,
+   "lon": -3.8026544,
+   "osm": "node/1738130167"
   },
   "dr-eduardo-garcia-maroto-9": {
    "nombre": "Dr. Eduardo García Maroto, 9",
-   "lat": null,
-   "lon": null
+   "lat": 37.7778518,
+   "lon": -3.7923965,
+   "osm": "node/1266720071"
   },
   "centro-comercial": {
    "nombre": "Centro Comercial",
@@ -59,28 +71,33 @@
   },
   "rotonda-donantes": {
    "nombre": "Rotonda Donantes",
-   "lat": null,
-   "lon": null
+   "lat": 37.7798883,
+   "lon": -3.7850931,
+   "osm": "node/9160323648"
   },
   "jaen-por-la-paz": {
    "nombre": "Jaén por la Paz",
-   "lat": null,
-   "lon": null
+   "lat": 37.780236,
+   "lon": -3.79031,
+   "osm": "node/1738163585"
   },
   "caja-rural": {
    "nombre": "Caja Rural",
-   "lat": null,
-   "lon": null
+   "lat": 37.7693324,
+   "lon": -3.7883047,
+   "osm": "node/9151201521"
   },
   "ramon-y-cajal": {
    "nombre": "Ramón y Cajal",
-   "lat": null,
-   "lon": null
+   "lat": 37.7655994,
+   "lon": -3.7892727,
+   "osm": "node/9162278088"
   },
   "cp-vandelvira": {
    "nombre": "CP Vandelvira",
-   "lat": null,
-   "lon": null
+   "lat": 37.7586006,
+   "lon": -3.7939324,
+   "osm": "node/9511002197"
   },
   "ctra-fuente-de-la-pena": {
    "nombre": "Ctra. Fuente de la Peña",
@@ -89,43 +106,51 @@
   },
   "ceip-alfredo-cazaban": {
    "nombre": "CEIP Alfredo Cazabán",
-   "lat": null,
-   "lon": null
+   "lat": 37.7676809,
+   "lon": -3.7761596,
+   "osm": "node/9151190409"
   },
   "av-madrid-8": {
    "nombre": "Av. Madrid, 8",
-   "lat": null,
-   "lon": null
+   "lat": 37.7697281,
+   "lon": -3.7866385,
+   "osm": "node/9151201518"
   },
   "ctra-madrid-f-11": {
    "nombre": "Ctra. Madrid, F.11",
-   "lat": null,
-   "lon": null
+   "lat": 37.783017,
+   "lon": -3.7835834,
+   "osm": "node/9160323658"
   },
   "a-pascual-acosta-ferreteria": {
    "nombre": "A. Pascual Acosta - Ferretería",
-   "lat": null,
-   "lon": null
+   "lat": 37.7850465,
+   "lon": -3.7801837,
+   "osm": "node/1738147015"
   },
   "av-madrid-68": {
    "nombre": "Av. Madrid, 68",
-   "lat": null,
-   "lon": null
+   "lat": 37.7777034,
+   "lon": -3.7852763,
+   "osm": "node/6597514817"
   },
   "c-c-la-loma": {
    "nombre": "C.C. La Loma",
-   "lat": null,
-   "lon": null
+   "lat": 37.7808943,
+   "lon": -3.7649309,
+   "osm": "node/2534230538"
   },
   "c-c-jaen-plaza": {
    "nombre": "C.C. Jaén Plaza",
-   "lat": null,
-   "lon": null
+   "lat": 37.7890688,
+   "lon": -3.7723716,
+   "osm": "node/9511002203"
   },
   "universidad-c-ben-saprut": {
    "nombre": "Universidad - C/ Ben Saprut",
-   "lat": null,
-   "lon": null
+   "lat": 37.7865711,
+   "lon": -3.7774054,
+   "osm": "node/5315472679"
   },
   "sta-maria-del-valle-taxi": {
    "nombre": "Sta. María del Valle - Taxi",
@@ -134,8 +159,9 @@
   },
   "virgen-de-la-cabeza": {
    "nombre": "Virgen de la Cabeza",
-   "lat": null,
-   "lon": null
+   "lat": 37.7753812,
+   "lon": -3.7863768,
+   "osm": "node/1154139860"
   },
   "acho-tiro": {
    "nombre": "Acho - Tiro",
@@ -154,18 +180,21 @@
   },
   "sta-maria-del-valle-64-viviendas": {
    "nombre": "Sta. María del Valle - '64 Viviendas'",
-   "lat": null,
-   "lon": null
+   "lat": 37.7844534,
+   "lon": -3.7777063,
+   "osm": "node/6597514813"
   },
   "av-madrid-f-68": {
    "nombre": "Av. Madrid, F.68",
-   "lat": null,
-   "lon": null
+   "lat": 37.7769171,
+   "lon": -3.7855384,
+   "osm": "node/6597514809"
   },
   "c-baeza-4": {
    "nombre": "C/ Baeza, 4",
-   "lat": null,
-   "lon": null
+   "lat": 37.7734625,
+   "lon": -3.7870082,
+   "osm": "node/9160323645"
   },
   "puente-tablas-c-ronda": {
    "nombre": "Puente Tablas (C/ Ronda)",
@@ -174,8 +203,9 @@
   },
   "paseo-de-la-estacion-31": {
    "nombre": "Paseo de la Estación, 31",
-   "lat": null,
-   "lon": null
+   "lat": 37.7748511,
+   "lon": -3.789154,
+   "osm": "node/6597514808"
   },
   "el-tomillo": {
    "nombre": "El Tomillo",
@@ -209,8 +239,9 @@
   },
   "c-europa-talleres": {
    "nombre": "C/ Europa - Talleres",
-   "lat": null,
-   "lon": null
+   "lat": 37.7789158,
+   "lon": -3.805744,
+   "osm": "node/9547796483"
   },
   "av-andalucia": {
    "nombre": "Av. Andalucía",
@@ -219,8 +250,9 @@
   },
   "paseo-de-la-estacion-caja-rural": {
    "nombre": "Paseo de la Estación - Caja Rural",
-   "lat": null,
-   "lon": null
+   "lat": 37.7693324,
+   "lon": -3.7883047,
+   "osm": "node/9151201521"
   },
   "senda-de-los-huertos": {
    "nombre": "Senda de los Huertos",
@@ -229,13 +261,15 @@
   },
   "av-andalucia-60": {
    "nombre": "Av. Andalucía, 60",
-   "lat": null,
-   "lon": null
+   "lat": 37.7782549,
+   "lon": -3.8030478,
+   "osm": "node/9160199345"
   },
   "av-andalucia-79": {
    "nombre": "Av. Andalucía, 79",
-   "lat": null,
-   "lon": null
+   "lat": 37.7778945,
+   "lon": -3.8008551,
+   "osm": "node/9160199333"
   },
   "complejo-hospitalario": {
    "nombre": "Complejo Hospitalario",
@@ -294,8 +328,9 @@
   },
   "av-madrid-22": {
    "nombre": "Av. Madrid, 22",
-   "lat": null,
-   "lon": null
+   "lat": 37.7711844,
+   "lon": -3.7863994,
+   "osm": "node/6597514819"
   },
   "aparcamiento-f-donantes": {
    "nombre": "Aparcamiento F. Donantes",
@@ -304,8 +339,9 @@
   },
   "paseo-de-la-estacion-15": {
    "nombre": "Paseo de la Estación, 15",
-   "lat": null,
-   "lon": null
+   "lat": 37.7714161,
+   "lon": -3.7886221,
+   "osm": "node/6597514807"
   },
   "hotel-ho-ida": {
    "nombre": "Hotel HO (ida)",
@@ -324,8 +360,9 @@
   },
   "av-granada-22": {
    "nombre": "Av. Granada, 22",
-   "lat": null,
-   "lon": null
+   "lat": 37.7686045,
+   "lon": -3.7841148,
+   "osm": "node/9151201517"
   },
   "puente-jontoya": {
    "nombre": "Puente Jontoya",
@@ -334,8 +371,9 @@
   },
   "manseguilla": {
    "nombre": "Manseguilla",
-   "lat": null,
-   "lon": null
+   "lat": 37.7822844,
+   "lon": -3.7243599,
+   "osm": "node/9510516423"
   },
   "cerro-molina": {
    "nombre": "Cerro Molina",
@@ -344,13 +382,15 @@
   },
   "cementerio": {
    "nombre": "Cementerio",
-   "lat": null,
-   "lon": null
+   "lat": 37.7733031,
+   "lon": -3.7689758,
+   "osm": "node/9160507385"
   },
   "av-granada-61": {
    "nombre": "Av. Granada, 61",
-   "lat": null,
-   "lon": null
+   "lat": 37.7694285,
+   "lon": -3.7803882,
+   "osm": "node/9151190406"
   },
   "ctra-cordoba": {
    "nombre": "Ctra. Córdoba",
@@ -434,8 +474,9 @@
   },
   "av-madrid-60": {
    "nombre": "Av. Madrid, 60",
-   "lat": null,
-   "lon": null
+   "lat": 37.7759748,
+   "lon": -3.7855907,
+   "osm": "node/6597514818"
   },
   "virgen-del-alcazar": {
    "nombre": "Virgen del Alcázar",
@@ -479,8 +520,9 @@
   },
   "av-andalucia-106": {
    "nombre": "Av. Andalucía, 106",
-   "lat": null,
-   "lon": null
+   "lat": 37.7788633,
+   "lon": -3.8091793,
+   "osm": "node/9547796470"
   },
   "valdeastillas": {
    "nombre": "Valdeastillas",
@@ -494,13 +536,15 @@
   },
   "av-andalucia-74": {
    "nombre": "Av. Andalucía, 74",
-   "lat": null,
-   "lon": null
+   "lat": 37.7782559,
+   "lon": -3.804625,
+   "osm": "node/9160199335"
   },
   "mercadillo": {
    "nombre": "Mercadillo",
-   "lat": null,
-   "lon": null
+   "lat": 37.7718445,
+   "lon": -3.7731097,
+   "osm": "node/9151190408"
   },
   "c-alamos": {
    "nombre": "C. Álamos",
@@ -514,13 +558,15 @@
   },
   "ctra-la-guardia-colegio": {
    "nombre": "Ctra. La Guardia - Colegio",
-   "lat": null,
-   "lon": null
+   "lat": 37.7676809,
+   "lon": -3.7761596,
+   "osm": "node/9151190409"
   },
   "ctra-jabalcuz-48": {
    "nombre": "Ctra. Jabalcuz, 48",
-   "lat": null,
-   "lon": null
+   "lat": 37.7570408,
+   "lon": -3.7939672,
+   "osm": "node/4170059930"
   },
   "jabalcuz-1": {
    "nombre": "Jabalcuz, 1",
