@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bus Jaén</title>
+<meta name="claude:search" content="Consulta no oficial de los autobuses urbanos de Jaén. Se busca una parada para ver los próximos buses, o se elige una línea para ver su recorrido, sus paradas y su horario completo. Panel de salidas morado y blanco pensado para el móvil.">
+<!--WEB-->
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#150c1c);--ink:light-dark(#1d1226,#f4eef8);--soft:light-dark(#655a6e,#b9abc4);--line:light-dark(#e2dbe8,#3a2a47);--panel:light-dark(#f5f1f8,#22152c);--top:#4a1c68;--link:light-dark(#5b2480,#d9b3f2);--ya:light-dark(#b3261e,#ff9d92)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 system-ui,Roboto,sans-serif;overflow-x:clip}
+header{background:var(--top);color:#fff;padding:16px max(16px,calc(50vw - 360px)) 18px}
+header div{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+header a.t{color:#fff;font-weight:800;font-size:28px;line-height:1.05;text-decoration:none}
+header small{display:block;margin-top:4px;font-size:14px;color:#e5d3f1}
+nav{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+nav a{display:grid;place-items:center;min-height:46px;border-radius:8px;color:#fff;text-decoration:none;font-weight:600;background:#65358a}
+nav a[aria-current]{background:#fff;color:#4a1c68}
+main{max-width:752px;margin:auto;padding:20px 16px 32px}
+h1{font-size:32px;line-height:1.08;margin:4px 0 6px;text-wrap:balance;font-weight:800}
+h2{font-size:20px;line-height:1.2;margin:28px 0 8px;font-weight:800}
+p{margin:6px 0}.s{color:var(--soft);font-size:15px}
+a{color:var(--link)}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #a05fd0;outline-offset:2px}
+input[type=search],select{width:100%;min-height:50px;font-size:17px;border:2px solid var(--line);border-radius:8px;background:var(--bg);padding:8px 12px}
+label{display:block;font-weight:600;margin:16px 0 6px}
+.b{min-height:46px;border:0;border-radius:8px;background:var(--panel);color:var(--link);font-weight:600;padding:8px 16px}
+.b.k{background:var(--top);color:#fff;width:100%}
+ul,ol{list-style:none;margin:0;padding:0}
+.f>li{border-top:1px solid var(--line)}.f>li:last-child{border-bottom:1px solid var(--line)}
+.f a,.q{display:flex;gap:12px;align-items:center;min-height:56px;padding:10px 0;color:inherit;text-decoration:none}
+.f a span:last-child:not(.n,.h){flex:1}
+.n{flex:none;min-width:50px;padding:5px 7px 2px;border-radius:6px;background:var(--c,#4a1c68);color:var(--t,#fff);font-weight:800;text-align:center;font-size:18px;line-height:1.3}
+.d{flex:1}.d b{display:block;line-height:1.25}.d small{display:block;color:var(--soft);font-size:14px;line-height:1.3}
+.h{text-align:right;font-weight:800;font-size:23px;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.h small{display:block;font-size:14px;font-weight:600;color:var(--soft)}.h.ya small{color:var(--ya)}
+.seg{display:flex;gap:6px;margin:14px 0;flex-wrap:wrap}.seg button{flex:1 1 90px;min-height:46px;border:2px solid var(--line);border-radius:8px;background:none;font-weight:600;font-size:15px;line-height:1.2;padding:6px}
+.seg button[aria-pressed=true]{background:var(--top);border-color:var(--top);color:#fff}
+.d small.du{color:var(--ya)}
+.seg small{font-weight:400}
+.r li{position:relative;padding-left:30px}.r li::before{content:"";position:absolute;left:8px;top:0;bottom:0;width:4px;background:var(--c,#7d45a3)}
+.r li:first-child::before{top:50%}.r li:last-child::before{bottom:50%}
+.r li::after{content:"";position:absolute;left:3px;top:calc(50% - 7px);width:8px;height:8px;border:3px solid var(--c,#7d45a3);border-radius:50%;background:var(--bg)}
+.r a{display:flex;align-items:center;min-height:46px;color:inherit;text-decoration:none;line-height:1.25;padding:5px 0}
+.g{display:grid;grid-template-columns:52px minmax(0,1fr);border-top:1px solid var(--line);padding:7px 0;font-variant-numeric:tabular-nums}
+.g>b{font-weight:800}.g div{display:flex;flex-wrap:wrap;gap:4px 16px}.g .x{color:var(--soft)}
+.g .y{background:var(--top);color:#fff;border-radius:5px;padding:0 7px;font-weight:800}
+.av{background:var(--panel);border-radius:8px;padding:12px 14px;margin:14px 0;font-size:15px}
+.row{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+footer{background:var(--panel);padding:22px max(16px,calc(50vw - 360px)) 30px;font-size:15px}
+summary{min-height:44px;display:flex;align-items:center;font-weight:600;cursor:pointer}
+</style></head><body>
+<header><div><a class="t" href="#paradas">Bus Jaén</a></div><small>App no oficial. Horarios orientativos.</small>
+<nav><a href="#paradas" id="n1">Paradas</a><a href="#lineas" id="n2">Líneas</a></nav></header>
+<main id="m"></main>
+<footer id="pie"></footer>
+<script type="application/json" id="datos">/*DATOS*/</script>
+<script src="logica.js"></script>
+<script>
+{
+const D=JSON.parse(document.getElementById('datos').textContent),L=crearLogica(D),$=i=>document.getElementById(i);
+const e=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const DIAS={laborable:'Lunes a viernes',sabado:'Sábados',festivo:'Domingos y festivos',jueves:'Jueves',viernes:'Viernes',vispera_festivo:'Vísperas de festivo'},ORDEN=['laborable','jueves','viernes','sabado','festivo','vispera_festivo'];
+const frase=t=>{const x=t.toLowerCase().replace('c. comercial','centro comercial');return x[0].toUpperCase()+x.slice(1)};
+const estado=(l,dias)=>l.estado.find(x=>x.dias.some(d=>dias.includes(d)));
+const hoyDe=l=>L.diasLinea(l,L.servicio(new Date()).fecha);
+const dudoso=b=>{const x=!b.manana&&estado(b.linea,hoyDe(b.linea));return x&&(!x.desdeHora||b.t>=L.min(x.desdeHora))};
+const otroDia=()=>L.servicio(new Date()).min>=1440?'hoy':'mañana';
+const lee=(k,d)=>{try{return JSON.parse(localStorage.getItem('busjaen.'+k))??d}catch{return d}},guarda=(k,v)=>{try{localStorage.setItem('busjaen.'+k,JSON.stringify(v))}catch{}};
+let favs=[...new Set(lee('favs',[]).map(i=>D.paradas[i]?i:D.renombradas[i]))].filter(i=>D.paradas[i]),pos=null,geo='',busca='',ui={};
+const P=i=>D.paradas[i],plano=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const tono=l=>{const c=/^#[0-9a-f]{6}$/i.test(l.color||'')?l.color:'#4a1c68',v=[1,3,5].map(i=>parseInt(c.substr(i,2),16));return`--c:${c};--t:${v[0]*.299+v[1]*.587+v[2]*.114>150?'#17101c':'#fff'}`};
+const chapa=l=>`<span class="n" style="${tono(l)}">${e(l.corto)}</span>`;
+const lineasDe=i=>D.lineas.filter(l=>l.sentidos.some(s=>s.paradas.includes(i)));
+const dist=m=>m<1000?Math.round(m/10)*10+' m':(m/1000).toFixed(1).replace('.',',')+' km';
+const falta=(m,a)=>m<=0?'ahora':m<60?`${a?'desde ':''}${m} min`:`${a?'desde ':''}${Math.floor(m/60)} h ${m%60} min`;
+function bus(b){const a=!b.exacta;
+ const h=a&&b.hasta!=null?`${L.hhmm(b.t)}–${L.hhmm(b.hasta)}`:L.hhmm(b.t);
+ return`<li><a href="#l-${L.slug(b.linea.id)}">${chapa(b.linea)}<span class="d"><b>${e(b.linea.nombre)}</b>${b.sig?`<small>Después va a ${e(P(b.sig).nombre)}</small>`:'<small>Este viaje puede terminar aquí</small>'}${a?`<small>${b.hasta!=null?'Pasa entre estas horas':'Sale de '+e(P(b.ref).nombre)+' a esta hora'}</small>`:''}${b.periodo&&!b.linea.sentidos.some(s=>s.horarios.some(h=>h.periodo===b.periodo&&h.desde))?`<small ${/^S[OÓ]LO/i.test(b.periodo)?'class="du"':''}>${e(frase(b.periodo))}</small>`:''}${dudoso(b)?'<small class="du">Hora por confirmar</small>':''}</span><span class="h ${b.falta<=5&&!b.manana?'ya':''}" ${a?'style="font-size:18px"':''}>${h}<small>${b.manana?otroDia():falta(b.falta,a)}</small></span></a></li>`}
+const lista=(i,n)=>{const b=L.proximos(i,new Date(),n),f=lineasDe(i).filter(l=>estado(l,hoyDe(l))?.tipo==='incompleto').map(l=>`${l.corto} (${l.nombre})`);
+ return(b.length?`${b[0].manana?'<p>No quedan más salidas en estos horarios. Las primeras de ${otroDia()}:</p>':''}<ul class="f">${b.map(bus).join('')}</ul>`:'<p class="s">Sin salidas publicadas aquí para hoy ni mañana.</p>')+(f.length?`<p class="s">Puede haber más buses: está por confirmar el horario de hoy de ${f.length>1?'las líneas':'la línea'} ${e(f.join(', '))}.</p>`:'')};
+const fila=(i,x)=>`<li><a href="#p-${L.slug(i)}"><span class="d"><b>${e(P(i).nombre)}</b><small>${x?x+' · ':''}${lineasDe(i).length>1?'Líneas':'Línea'} ${e([...new Set(lineasDe(i).map(l=>l.corto))].join(', '))}</small></span></a></li>`;
+const hoy=()=>{const s=L.servicio(new Date());return`Horario de ${s.min>=1440?'esta noche':'hoy'}: ${DIAS[s.tipo].toLowerCase()}${s.fiesta?` (${s.fiesta})`:''}`};
+const conGeo=Object.values(D.paradas).some(p=>p.lat!=null);
+function resultados(){const q=plano(busca).split(/\s+/).filter(Boolean);
+ const r=q.length?Object.keys(D.paradas).filter(i=>{const t=plano(P(i).nombre+' '+i);return lineasDe(i).length&&q.every(w=>t.includes(w))}):[];
+ $('res').innerHTML=!q.length?'':r.length?`<ul class="f">${r.slice(0,30).map(i=>fila(i)).join('')}</ul>${r.length>30?'<p class="s">Escribe algo más para afinar la búsqueda.</p>':''}`:'<p>Ninguna parada coincide. Prueba con el nombre de la calle.</p>'}
+function inicio(){let c='',enParada=null;
+ if(pos){const k=L.cercanas(pos,5);
+  if(k[0]&&k[0].m<=Math.max(40,Math.min(pos.acc||0,80))){enParada=k[0].id;c+=`<p class="s">Estás en la parada</p><h1>${e(P(enParada).nombre)}</h1><p class="s">${hoy()}</p>${lista(enParada,8)}<h2>Otras paradas cerca</h2><ul class="f">${k.slice(1).map(x=>fila(x.id,dist(x.m))).join('')}</ul>`}
+  else if(k[0]&&k[0].m<5000)c+=`<h1>Paradas más cercanas</h1><p class="s">${hoy()}</p>`+k.slice(0,4).map(x=>`<h2><a href="#p-${L.slug(x.id)}">${e(P(x.id).nombre)}</a> <span class="s">a ${dist(x.m)}</span></h2>${lista(x.id,3)}`).join('');
+  else c+='<h1>Estás lejos de Jaén</h1><p>Busca una parada por su nombre.</p>'}
+ else c+='<h1>¿Dónde coges el bus?</h1>';
+ const bot=conGeo&&!pos&&geo!=='no'?`<p><button class="b k" id="ubi">${geo==='espera'?'Buscando tu ubicación…':'Ver las paradas cerca de mí'}</button></p><p class="s">Tu ubicación se usa solo en tu móvil. No se envía a nadie.</p>`:'';
+ const no=geo==='no'?'<p class="av">No se ha podido usar tu ubicación aquí. Busca tu parada y guárdala: la próxima vez saldrá al abrir la app.</p>':'';
+ const f=favs.filter(i=>i!==enParada).map(i=>`<h2><a href="#p-${L.slug(i)}">${e(P(i).nombre)}</a></h2>${lista(i,4)}`).join('');
+ const bu=`<label for="busca">Buscar parada</label><input type="search" id="busca" autocomplete="off" placeholder="Calle, plaza o edificio" value="${e(busca)}"><div id="res"></div>`;
+ $('m').innerHTML=c+bot+no+bu+(f?`<h2 style="margin-top:34px">Tus paradas</h2><p class="s">${hoy()}</p>`+f:'')+(!pos&&!f?`<h2>O elige una línea</h2>${lineasUl()}`:'');
+ resultados();$('busca').oninput=x=>{busca=x.target.value;resultados()};if($('ubi'))$('ubi').onclick=ubica}
+const lineasUl=()=>`<ul class="f">${D.lineas.map(l=>`<li><a href="#l-${L.slug(l.id)}">${chapa(l)}<span>${e(l.nombre)}</span></a></li>`).join('')}</ul>`;
+function ubica(){if(!navigator.geolocation){geo='no';return pinta()}geo='espera';pinta();
+ let ok=0;const fin=setTimeout(()=>{if(!ok){geo='no';pinta()}},12000);
+ navigator.geolocation.getCurrentPosition(p=>{ok=1;clearTimeout(fin);geo='si';guarda('geo',1);pos={lat:p.coords.latitude,lon:p.coords.longitude,acc:p.coords.accuracy};pinta()},()=>{ok=1;clearTimeout(fin);geo='no';guarda('geo',0);pinta()},{enableHighAccuracy:true,timeout:10000,maximumAge:30000})}
+function parada(i){const es=favs.includes(i);
+ $('m').innerHTML=`<h1>${e(P(i).nombre)}</h1><p class="s">${hoy()}</p><p><button class="b" id="fav" aria-pressed="${es}">${es?'Quitar de tus paradas':'Guardar en tus paradas'}</button></p><h2>Próximos buses</h2>${lista(i,12)}<h2>Líneas que paran aquí</h2><ul class="f">${lineasDe(i).map(l=>`<li><a href="#l-${L.slug(l.id)}">${chapa(l)}<span>${e(l.nombre)}</span></a></li>`).join('')}</ul>`;
+ $('fav').onclick=()=>{favs=es?favs.filter(x=>x!==i):[...favs,i];guarda('favs',favs);pinta()}}
+function linea(l){const sv=L.servicio(new Date()),todos=l.sentidos.flatMap(s=>s.horarios.map(h=>h.dias)),dias=ORDEN.filter(d=>todos.includes(d)||(['laborable','sabado','festivo'].includes(d)&&!todos.includes('jueves'))).filter(d=>!(d==='laborable'&&todos.includes('viernes')&&!todos.includes(d)));
+ const hoyL=hoyDe(l),deHoy=dias.find(d=>hoyL.includes(d)&&todos.includes(d))||dias.find(d=>hoyL.includes(d))||dias[0];
+ const u=ui.id===l.id?ui:(ui={id:l.id,s:0,dia:deHoy,col:0}),ss=l.sentidos.filter(s=>s.horarios.some(h=>h.dias===u.dia));if(u.s>=ss.length)u.s=0;
+ const s=ss[u.s],hs=s?s.horarios.filter(h=>h.dias===u.dia):[],cols=hs[0]?.columnas||[];if(u.col>=cols.length)u.col=0;
+ const nom=(ids,k)=>{const i=ids[k],v=ids.slice(0,k).filter(x=>x===i).length;return e(P(i).nombre)+(k===0?' (salida)':k===ids.length-1?' (llegada)':v?` (${v+1}.º paso)`:'')};
+ const tabla=h=>{const g={},hoyVale=hoyL.includes(u.dia)&&L.vigente(h,sv.fecha);let sig=!hoyVale;
+  h.columnas[u.col].horas.filter(Boolean).map(L.min).sort((a,b)=>a-b).forEach(t=>{const y=!sig&&t>=sv.min;if(y)sig=true;(g[Math.floor(t/60)]??=[]).push(`<span class="${y?'y':hoyVale&&t<sv.min?'x':''}">${L.hhmm(t)}</span>`)});
+  const ks=Object.keys(g).map(Number).sort((a,b)=>a-b);
+  return(h.periodo?`<h2>${e(frase(h.periodo))}</h2>${h.desde&&!L.vigente(h,sv.fecha)?`<p class="s">${est?.tipo==='incompleto'?'Según esa nota, ahora no circularía.':'Ahora está fuera de temporada.'}</p>`:''}`:'')+(ks.length?ks.map(k=>`<div class="g"><b>${k%24} h</b><div>${g[k].join('')}</div></div>`).join(''):'<p class="s">Sin horas publicadas en esta parada.</p>')};
+ const temporada=x=>x.horarios.filter(h=>h.dias===u.dia).every(h=>h.desde);
+ const rango=x=>{const d=x.horarios.filter(h=>h.dias===u.dia),v=d.filter(h=>L.vigente(h,sv.fecha));const t=(v.length?v:d).flatMap(h=>h.columnas.flatMap(c=>c.horas)).filter(Boolean).map(L.min);return`${L.hhmm(Math.min(...t))} a ${L.hhmm(Math.max(...t))}`};
+ const est=estado(l,[u.dia]);
+ $('m').innerHTML=`<div class="row" style="justify-content:start;flex-wrap:nowrap;align-items:start">${chapa(l)}<h1 style="font-size:26px;margin:2px 0">${e(l.nombre)}</h1></div>
+ ${!l.sentidos.length?'<p class="av">El horario de esta línea todavía no está disponible aquí. Consúltalo en el documento oficial.</p>':`
+ <h2>Horario</h2><div class="seg" role="group" aria-label="Día">${dias.map(k=>`<button data-d="${k}" aria-pressed="${k===u.dia}">${DIAS[k]}${k===deHoy&&hoyL.includes(k)?' (hoy)':''}</button>`).join('')}</div>
+ ${est?`<p class="av">${e(est.texto)}</p>`:''}
+ ${ss.length>1?`<div class="seg" role="group" aria-label="Recorrido">${ss.map((x,k)=>`<button data-s="${k}" aria-pressed="${k===u.s}">${temporada(x)?(x.horarios.some(h=>h.dias===u.dia&&L.vigente(h,sv.fecha))?'Más viajes que circulan ahora':'Viajes de temporada'):'Desde '+e(P(x.paradas[0]).nombre)}<br><small>${rango(x)}</small></button>`).join('')}</div>`:''}
+ ${s?`<label for="col">Hora de paso por</label><select id="col">${cols.map((c,k)=>`<option value="${k}" ${k===u.col?'selected':''}>${nom(cols.map(c=>c.parada),k)}</option>`).join('')}</select><div style="margin-top:14px">${hs.map(tabla).join('')}</div>
+ <h2>Recorrido</h2><p class="s">Paradas con hora publicada, en orden. El bus hace más paradas entre ellas. Toca una para ver sus próximos buses.</p><ol class="r" style="${tono(l)}">${s.paradas.map(i=>`<li><a href="#p-${L.slug(i)}">${e(P(i).nombre)}</a></li>`).join('')}</ol>${l.itinerario?`<details><summary>Ver todas las paradas (${l.itinerario.length})</summary><ol>${l.itinerario.map(x=>`<li style="padding:5px 0">${e(x)}</li>`).join('')}</ol></details>`:''}`:`<p>El horario oficial no incluye salidas para este día.</p>`}`}
+ ${/^https:/.test(l.fuente||'')?`<p style="margin-top:20px"><a href="${e(l.fuente)}">Abrir el horario oficial (PDF)</a></p>`:''}${/^https:/.test(l.copia||'')?`<p><a href="${e(l.copia)}">Ver las copias de los horarios en jaen24h.com</a></p>`:''}
+ ${l.avisos?.length&&l.sentidos.length?`<details><summary>Detalles sobre estos datos</summary><ul>${l.avisos.map(a=>`<li class="s" style="margin:8px 0">${e(a)}</li>`).join('')}</ul></details>`:''}`;
+ $('m').querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{u.s=+b.dataset.s;u.col=0;pinta()});
+ $('m').querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{u.dia=b.dataset.d;u.s=0;u.col=0;pinta()});
+ if($('col'))$('col').onchange=x=>{u.col=+x.target.value;pinta()}}
+let antes=null;
+function pinta(){const h=location.hash.slice(1),l=h.startsWith('l-')&&D.lineas.find(x=>L.slug(x.id)===h.slice(2)),p=h.startsWith('p-')&&Object.keys(D.paradas).find(i=>L.slug(i)===h.slice(2));
+ const enL=l||h==='lineas';$(enL?'n2':'n1').setAttribute('aria-current','page');$(enL?'n1':'n2').removeAttribute('aria-current');
+ if(l)linea(l);else if(p)parada(p);else if(h==='lineas')$('m').innerHTML=`<h1>Líneas</h1>${lineasUl()}`;else inicio();
+ if(antes!==null&&antes!==h)scrollTo(0,0);antes=h}
+const f=D.consultado.split('-').reverse().join('/');
+$('pie').innerHTML=`${/^https:/.test(D.contacto||'')?`<p style="margin-bottom:16px"><b>¿Algo no cuadra?</b><br>Si un horario o una parada está mal, <a href="${e(D.contacto)}">avísanos aquí</a>. Di la línea, la parada y la hora.</p>`:''}<p><b>Datos consultados el ${e(f)}</b> en <a href="${e(D.fuente)}">${e(D.fuente.replace(/^https?:\/\/(www\.)?|\/$/g,''))}</a>.</p><p>Son horarios programados, no la posición real de los buses. Esta app no es oficial ni tiene relación con la empresa del servicio.</p><p>Los horarios son orientativos: salen de los PDF oficiales y de sus copias en jaen24h.com, y puede haber errores de lectura. Confirma en la web oficial los viajes importantes.</p><details><summary>Qué falta</summary><p>Por confirmar:</p><ul>${D.lineas.flatMap(l=>l.estado.map(x=>`<li style="margin:8px 0"><b>${e(l.corto)}, ${e(l.nombre)}</b> (${e(x.dias.map(d=>DIAS[d].toLowerCase()).join(', '))}): ${e(x.texto)}</li>`)).join('')}</ul><p>Jabalcuz solo tiene publicado el horario de verano.</p><p>Solo aparecen las paradas con hora publicada. No se tienen en cuenta las fiestas locales de 2027.</p></details>`;
+addEventListener('hashchange',pinta);pinta();if(lee('geo',0)&&conGeo)ubica();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(geo==='si'&&!busca)ubica();else if(!busca)pinta()}});
+setInterval(()=>{const a=document.activeElement;if(!document.hidden&&a?.id!=='busca'&&a?.id!=='col'&&!document.querySelector('#m details[open]'))pinta()},30000);
+}
+</script></body></html>

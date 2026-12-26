@@ -1,0 +1,42 @@
+{
+ "nota": "Etiquetas y advertencias propias de la app. 'dudoso' e 'incompleto' se muestran junto a los próximos buses; 'desdeHora' limita el aviso a partir de esa hora. 'renombradas' conserva las paradas guardadas cuando cambia su id.",
+ "corto": {
+  "11INF": "11",
+  "7PT": "7",
+  "BUHO": "Búho",
+  "LANZ": "Lanz."
+ },
+ "estado": [
+  {
+   "linea": "7PT",
+   "dias": [
+    "sabado",
+    "festivo"
+   ],
+   "tipo": "dudoso",
+   "desdeHora": "22:30",
+   "texto": "El viaje de las 22:30 se ha tomado como solo de verano. Falta confirmarlo."
+  },
+  {
+   "linea": "LANZ",
+   "dias": [
+    "jueves"
+   ],
+   "tipo": "dudoso",
+   "texto": "El horario oficial no dice qué día circula. Según jaen24h.com, los jueves."
+  }
+ ],
+ "renombradas": {
+  "rotonda-donantes-de-jaen": "rotonda-donantes",
+  "rotonda-donantes-c-baeza": "rotonda-donantes",
+  "por-la-paz": "jaen-por-la-paz",
+  "sta-maria-del-valle": "sta-maria-del-valle-universidad",
+  "pol-los-olivares": "pol-los-olivares-itv",
+  "diario-jaen": "pol-los-olivares-diario-jaen",
+  "manseguilla-cerro-molina": "manseguilla",
+  "plaza-de-espana-12": "paseo-de-espana-12",
+  "plaza-de-espana-57": "paseo-de-espana-57",
+  "plaza-de-espana-21": "paseo-de-espana-21"
+ },
+ "contacto": null
+}
